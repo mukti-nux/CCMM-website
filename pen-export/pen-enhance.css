@@ -1,0 +1,290 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #121212;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pen-scale-shell {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fix Pencil content-box + padding overflow on full-width artboard containers */
+[data-pencil-name="Navbar"],
+[data-pencil-name="Tablet Navbar"],
+[data-pencil-name="Mobile Navbar"],
+[data-pencil-name="Footer Copyright Bar"],
+[data-pencil-name="Mobile Copyright Bar"],
+[data-pencil-name="Mobile About Manifesto Block"],
+[data-pencil-name$="Copy Block"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.pen-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #fcb102 0%, #ffd55a 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(252, 177, 2, 0.55);
+}
+
+@keyframes pen-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes pen-hero-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Floating icons use independent translate/scale so inline transform: rotate(...) stays intact */
+[data-pencil-name="Hero Ps"],
+[data-pencil-name="Hero CapCut"],
+[data-pencil-name="Hero CorelDraw"],
+[data-pencil-name="Hero Antigravity"],
+[data-pencil-name="Hero DJI"],
+[data-pencil-name="Hero Badge Ps"],
+[data-pencil-name="Hero Badge CapCut"],
+[data-pencil-name="Hero Badge DJI"],
+[data-pencil-name*="Icon "] {
+  animation: pen-float 4.2s ease-in-out infinite;
+  animation-delay: var(--pen-float-delay, 0s);
+  cursor: pointer;
+  transition: scale 0.25s ease, filter 0.25s ease;
+  will-change: translate, scale;
+}
+
+[data-pencil-name="Hero Ps"]:hover,
+[data-pencil-name="Hero CapCut"]:hover,
+[data-pencil-name="Hero CorelDraw"]:hover,
+[data-pencil-name="Hero Antigravity"]:hover,
+[data-pencil-name="Hero DJI"]:hover,
+[data-pencil-name="Hero Badge Ps"]:hover,
+[data-pencil-name="Hero Badge CapCut"]:hover,
+[data-pencil-name="Hero Badge DJI"]:hover,
+[data-pencil-name*="Icon "]:hover {
+  scale: 1.12;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+
+.pen-hero-enter {
+  animation: pen-hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--pen-enter-delay, 0ms);
+}
+
+.pen-reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.pen-reveal.pen-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.pen-nav-link {
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.pen-nav-link:hover {
+  color: #fcb102 !important;
+  opacity: 1;
+}
+
+.pen-cta {
+  cursor: pointer;
+  transition:
+    translate 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.pen-cta:hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 28px rgba(252, 177, 2, 0.38);
+  filter: brightness(1.06);
+}
+
+.pen-cta:active {
+  translate: 0 0;
+}
+
+.pen-wa-btn {
+  cursor: pointer;
+  transition: scale 0.22s ease, filter 0.22s ease;
+}
+
+.pen-wa-btn:hover {
+  scale: 1.08;
+  filter: drop-shadow(0 6px 18px rgba(37, 211, 102, 0.45));
+}
+
+/* Hide Service Selection Chips across all breakpoints */
+[data-pencil-name="Service Selector Row"],
+[data-pencil-name="Service Chips Block"],
+[data-pencil-name="Mobile Service Chips Group"] {
+  display: none !important;
+}
+
+/* Interactive Book Now form fields */
+.pen-field-box {
+  outline: none !important;
+  border: 1.5px solid #ffffff24 !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  cursor: text;
+}
+
+.pen-field-box:focus-within {
+  border-color: #fcb102 !important;
+  box-shadow: 0 0 0 2px rgba(252, 177, 2, 0.18);
+}
+
+.pen-field-box.is-invalid {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+}
+
+.pen-field-control {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fffaf0;
+  font: inherit;
+  box-sizing: border-box;
+  caret-color: #fcb102;
+}
+
+.pen-field-control::placeholder {
+  color: var(--pen-placeholder-color, #9ca3af);
+  opacity: 1;
+}
+
+.pen-field-textarea {
+  resize: none;
+  line-height: 1.45;
+  overflow-y: auto;
+}
+
+.pen-booking-status {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pen-booking-status[hidden] {
+  display: none !important;
+}
+
+.pen-booking-status.is-error {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  color: #ff9b9b;
+}
+
+.pen-booking-status.is-ok {
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #86efac;
+}
+
+.pen-mobile-drawer {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  z-index: 9998;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 190px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(18, 18, 22, 0.96);
+  border: 1px solid rgba(252, 177, 2, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.pen-mobile-drawer.open {
+  display: flex;
+}
+
+.pen-mobile-drawer button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fffaf0;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pen-mobile-drawer button:hover {
+  background: rgba(252, 177, 2, 0.16);
+  color: #fcb102;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pencil-name="Hero Ps"],
+  [data-pencil-name="Hero CapCut"],
+  [data-pencil-name="Hero CorelDraw"],
+  [data-pencil-name="Hero Antigravity"],
+  [data-pencil-name="Hero DJI"],
+  [data-pencil-name="Hero Badge Ps"],
+  [data-pencil-name="Hero Badge CapCut"],
+  [data-pencil-name="Hero Badge DJI"],
+  [data-pencil-name*="Icon "],
+  .pen-hero-enter {
+    animation: none !important;
+  }
+
+  .pen-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}

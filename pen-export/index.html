@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCMM x MuktiLabs</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #121212;
+        color: #fffaf0;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .fallback {
+        text-align: center;
+        padding: 32px;
+      }
+      .fallback h1 {
+        margin: 0 0 16px;
+        font-size: 24px;
+        letter-spacing: 2px;
+        color: #fcb102;
+      }
+      .fallback nav {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .fallback a {
+        color: #121212;
+        background: #fcb102;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 10px;
+      }
+    </style>
+    <script>
+      (function () {
+        var w = window.innerWidth || document.documentElement.clientWidth || 1920;
+        var target = w > 900 ? 'desktop.html' : w > 540 ? 'tablet.html' : 'mobile.html';
+        window.location.replace(target + window.location.search + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <main class="fallback">
+        <h1>CCMM x MuktiLabs</h1>
+        <nav aria-label="Select layout">
+          <a href="desktop.html">Desktop (1920px)</a>
+          <a href="tablet.html">Tablet (768px)</a>
+          <a href="mobile.html">Mobile (390px)</a>
+        </nav>
+      </main>
+    </noscript>
+  </body>
+</html>
